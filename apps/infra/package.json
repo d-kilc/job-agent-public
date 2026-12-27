@@ -1,0 +1,24 @@
+{
+  "name": "@job-agent/infra",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AWS CDK app. Never deploy without reviewing `pnpm --filter @job-agent/infra diff` first.",
+  "type": "module",
+  "scripts": {
+    "cdk": "cdk",
+    "synth": "cdk synth --quiet",
+    "diff": "cdk diff",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@job-agent/documents": "workspace:*",
+    "aws-cdk-lib": "^2.279.0",
+    "cdk-nag": "^3.1.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1150.0",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,25 @@
+# Example answer bank. Copy to answers.yaml and edit. New questions found by the pipeline are queued
+# for you to answer once in the web app, then saved here (in S3) so they are never asked again.
+version: 1
+answers:
+  - id: work-authorization
+    match: [legally authorized to work, authorized to work in the united states]
+    answer: "Yes"
+    kind: choice
+  - id: sponsorship
+    match: [sponsorship, visa]
+    answer: "No"
+    kind: choice
+  - id: how-did-you-hear
+    match: [how did you hear]
+    answer: Company careers page
+    kind: text
+  - id: salary-expectations
+    match: [salary expectation, compensation expectation, desired salary]
+    answer: Open to discussing a competitive package based on the full scope of the role.
+    kind: text
+eeo:
+  gender: decline
+  race: decline
+  veteran: decline
+  disability: decline

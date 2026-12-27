@@ -1,0 +1,7 @@
+# Scoring eval labels. For each posting, set label to apply, maybe or no:
+#   apply - you would want a tailored application sent
+#   maybe - borderline; you'd look twice
+#   no    - you would not apply
+# Add a note when the reason isn't obvious. Unlabelled items (label: null) are skipped.
+version: 1
+items: []

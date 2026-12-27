@@ -1,0 +1,28 @@
+# Target companies that discovery polls. Schema: CompanyList in packages/core/src/company.ts.
+# Add entries with the `add-companies` skill: it finds the ATS and board token and checks that the
+# board's public API answers before adding the company.
+#
+#   - name: Example Co
+#     ats: greenhouse        # greenhouse | lever | ashby
+#     token: exampleco       # path segment of the public board URL
+#     priority: normal       # high | normal | low
+#     region: us             # us | eu (a few boards are EU-hosted)
+#     enabled: true
+#
+# These entries are made up and switched off. Replace them with the companies you want to follow.
+version: 1
+companies:
+  - name: Example Co
+    ats: greenhouse
+    token: exampleco
+    priority: high
+    enabled: false
+  - name: Sample Labs
+    ats: lever
+    token: samplelabs
+    enabled: false
+  - name: Placeholder Inc
+    ats: ashby
+    token: placeholderinc
+    priority: low
+    enabled: false

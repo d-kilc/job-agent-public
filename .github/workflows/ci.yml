@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      # The store's integration tests run against DynamoDB Local (packages/store/src/dynamo.integration.test.ts).
+      dynamodb:
+        image: amazon/dynamodb-local:latest
+        ports:
+          - 8000:8000
+    env:
+      DYNAMODB_ENDPOINT: http://localhost:8000
+      AWS_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # reads the pnpm version from package.json "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Typst (the release pinned in packages/documents, for the rendering tests)
+        run: |
+          set -euo pipefail
+          # The version, asset and checksum come from TYPST_RELEASE, the same pin the Lambda layer uses.
+          read -r version asset sha256 < <(node --input-type=module -e "
+            const { TYPST_RELEASE: r } = await import('./packages/documents/src/typst.ts');
+            console.log(r.version, r.linuxX64.asset, r.linuxX64.sha256);
+          ")
+          curl -fsSL --retry 3 -o /tmp/typst.tar.xz "https://github.com/typst/typst/releases/download/v${version}/${asset}"
+          echo "${sha256}  /tmp/typst.tar.xz" | sha256sum -c -
+          mkdir -p .local/tools /tmp/typst
+          tar -xJf /tmp/typst.tar.xz -C /tmp/typst --strip-components=1
+          install -m 755 /tmp/typst/typst .local/tools/typst
+          .local/tools/typst --version
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: CDK synth (includes cdk-nag security checks; downloads the Typst Lambda layer)
+        run: pnpm --filter @job-agent/infra synth
+
+  e2e:
+    # The runner's Playwright tests against the fixture forms (docs/testing.md). Separate so a
+    # browser download never slows or breaks the main check.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Playwright's Chromium (the revision pinned by playwright-core)
+        run: pnpm --filter @job-agent/runner exec playwright-core install --with-deps chromium-headless-shell
+      - run: pnpm --filter @job-agent/runner test:e2e

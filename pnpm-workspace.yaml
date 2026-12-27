@@ -1,0 +1,19 @@
+packages:
+  - apps/*
+  - packages/*
+  - services/*
+
+# Supply-chain protection: never resolve a version published less than 3 days ago (in minutes).
+# Matches Dependabot's cooldown in .github/dependabot.yml. For an urgent security fix that is newer,
+# add the package to minimumReleaseAgeExclude with a comment, and remove it once the version ages.
+minimumReleaseAge: 4320
+
+# Dependency lifecycle scripts are blocked by default, and pnpm fails the install when a dependency
+# needs one. Allow a package only after checking what its script does, e.g. `allowBuilds: { esbuild: true }`
+# (needed once CDK bundles Lambdas with esbuild in M4).
+allowBuilds:
+  # Downloads the platform binary that bundles the Lambda code (apps/infra NodejsFunction).
+  esbuild: true
+
+# Refuse to install on a Node version outside package.json "engines" (Node 26, see .nvmrc).
+engineStrict: true

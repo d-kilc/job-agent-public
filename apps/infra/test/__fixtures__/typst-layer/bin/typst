@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stand-in for the pinned Typst binary: the infra tests check wiring, not rendering.
+exit 0

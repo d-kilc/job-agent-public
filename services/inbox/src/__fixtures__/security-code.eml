@@ -1,0 +1,15 @@
+Return-Path: <alex+caf_=jobs=in.example.com@example.com>
+Received: from mail.example.com by inbound-smtp.us-east-1.amazonaws.com
+From: Acme <no-reply@us.greenhouse-mail.io>
+To: Alex Example <alex@example.com>
+Subject: Security code for your application to Acme
+Date: Tue, 15 Dec 2026 11:59:58 +0000
+Message-ID: <fixture-security-code@us.greenhouse-mail.io>
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Hi Alex,</p><p>Copy and paste this code into the security co=
+de field on your application:</p><h1 style=3D"font-family:monospace">q7Rk2P=
+zX</h1><p>After you enter the code, resubmit your application.</p><img src=
+=3D"https://tracking.example.com/pixel.gif"></body></html>

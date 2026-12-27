@@ -1,0 +1,21 @@
+From: "Acme Recruiting" <no-reply@us.greenhouse-mail.io>
+To: alex@example.com
+Subject: Your application to Acme
+Date: Tue, 15 Dec 2026 11:00:00 +0000
+Message-ID: <fixture-rejection@us.greenhouse-mail.io>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=UTF-8
+
+Hi Alex,
+
+Thank you for applying to the Senior Software Engineer position at Acme. After careful consideration, we have decided to move forward with other candidates.
+
+Acme Recruiting
+--b1
+Content-Type: text/html; charset=UTF-8
+
+<p>Hi Alex,</p><p>Thank you for applying ... <script>alert(1)</script></p>
+--b1--

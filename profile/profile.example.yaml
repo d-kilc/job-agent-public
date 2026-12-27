@@ -1,0 +1,76 @@
+# Example master profile for a fictional person. Copy to profile.yaml and replace everything.
+version: 1
+basics:
+  name: Alex Example
+  email: alex@example.com
+  phone: "+1 555 0100"
+  location: Denver, CO
+  headline: Backend engineer focused on payments and developer platforms
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/alex-example
+    - label: GitHub
+      url: https://github.com/alex-example
+
+summaries:
+  - id: summary-platform
+    text: Backend engineer with six years building payment systems and internal developer platforms in TypeScript and Go.
+  - id: summary-product
+    text: Product-minded engineer who ships end-to-end features across Node.js services and React frontends.
+
+experience:
+  - id: acme-payments
+    company: Acme Payments
+    title: Senior Software Engineer
+    location: Remote
+    start: "2022-03"
+    end: null
+    bullets:
+      - id: acme-ledger-rewrite
+        text: Led the rewrite of the double-entry ledger service, cutting p99 write latency from 900ms to 120ms.
+        tags: [typescript, postgres, performance, leadership]
+      - id: acme-idempotency
+        text: Designed idempotency keys for the payouts API, eliminating duplicate payouts (previously ~40 a month).
+        tags: [api-design, reliability, payments]
+      - id: acme-mentoring
+        text: Mentored four engineers through promotion and ran the backend interview loop.
+        tags: [leadership, hiring]
+  - id: initech
+    company: Initech
+    title: Software Engineer
+    location: Austin, TX
+    start: "2019-06"
+    end: "2022-02"
+    bullets:
+      - id: initech-ci
+        text: Cut CI time from 40 to 12 minutes by parallelizing the test suite and caching Docker layers.
+        tags: [ci, docker, developer-experience]
+      - id: initech-aws-migration
+        text: Migrated 14 services from on-prem VMs to AWS ECS with zero customer-facing downtime.
+        tags: [aws, ecs, migration]
+
+projects:
+  - id: proj-budget-cli
+    name: budget-cli
+    url: https://github.com/alex-example/budget-cli
+    bullets:
+      - id: proj-budget-cli-users
+        text: Built an open-source budgeting CLI in Go with about 1,200 GitHub stars.
+        tags: [go, open-source]
+
+education:
+  - id: edu-state
+    institution: State University
+    degree: B.S.
+    field: Computer Science
+    end: "2019-05"
+
+skills:
+  - name: Languages
+    skills: [TypeScript, Go, SQL, Python]
+  - name: Infrastructure
+    skills: [AWS, PostgreSQL, Docker, Terraform]
+
+facts:
+  - id: fact-relocation
+    text: Open to relocating to New York or Seattle.

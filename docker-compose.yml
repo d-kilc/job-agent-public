@@ -1,0 +1,9 @@
+# Local DynamoDB for the store integration tests and the CLI's local mode.
+#   docker compose up -d
+#   DYNAMODB_ENDPOINT=http://localhost:8000 pnpm test
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports:
+      - "8000:8000"

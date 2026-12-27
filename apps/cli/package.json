@@ -1,0 +1,26 @@
+{
+  "name": "@job-agent/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The local `ja` command: validate and push config, discover, evaluate, tailor, run evals.",
+  "type": "module",
+  "bin": {
+    "ja": "./src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudformation": "^3.1189.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@job-agent/ats": "workspace:*",
+    "@job-agent/core": "workspace:*",
+    "@job-agent/documents": "workspace:*",
+    "@job-agent/llm": "workspace:*",
+    "@job-agent/pipeline": "workspace:*",
+    "@job-agent/store": "workspace:*",
+    "citty": "^0.2.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

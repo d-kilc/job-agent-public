@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+**/dist/
+**/cdk.out/
+**/coverage/
+**/playwright-report/
+**/test-results/
+.claude/settings.local.json
+evals/scoring/postings.json
+evals/scoring/labels.yaml

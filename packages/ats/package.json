@@ -1,0 +1,23 @@
+{
+  "name": "@job-agent/ats",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ATS integrations without a browser: URL detection and public job-board discovery clients.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@job-agent/core": "workspace:*",
+    "entities": "^9.0.0",
+    "htmlparser2": "^12.0.0",
+    "sanitize-html": "^2.18.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/sanitize-html": "^2.16.2"
+  }
+}

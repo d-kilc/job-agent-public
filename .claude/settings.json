@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm check:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm typecheck:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm vitest:*)",
+      "Bash(pnpm format:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm exec eslint:*)",
+      "Bash(pnpm exec prettier:*)",
+      "Bash(pnpm --filter @job-agent/infra synth:*)",
+      "Bash(pnpm --filter @job-agent/infra diff:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "ask": [
+      "Bash(pnpm --filter @job-agent/infra cdk deploy:*)",
+      "Bash(pnpm --filter @job-agent/infra cdk destroy:*)",
+      "Bash(pnpm cdk deploy:*)",
+      "Bash(npx cdk deploy:*)",
+      "Bash(cdk deploy:*)",
+      "Bash(git push:*)"
+    ],
+    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./.env.production)"]
+  }
+}

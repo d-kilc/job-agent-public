@@ -1,0 +1,383 @@
+<!doctype html>
+<!--
+  A sanitised, fictional Greenhouse hosted application form for the adapter tests. The structure
+  follows what was verified live on 2026-12-16 (docs/ats.md#greenhouse): form#application-form,
+  inputs with the API field name as id, label[for] with a * for required, react-select style
+  comboboxes (input[role=combobox], #react-select-<name>-placeholder, #react-select-<name>-option-N,
+  a "Toggle flyout" button), plain file inputs, a location autocomplete, and a submit button that
+  POSTs then navigates to /confirmation. No real company, person or tracker appears here.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Senior Software Engineer at Acme</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 2rem auto;
+      }
+      .field {
+        margin: 1rem 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      textarea {
+        width: 100%;
+        padding: 0.4rem;
+      }
+      .select__control {
+        display: flex;
+        border: 1px solid #999;
+        padding: 0.3rem;
+      }
+      .select__value-container {
+        flex: 1;
+        position: relative;
+      }
+      .select__placeholder {
+        color: #888;
+        position: absolute;
+        pointer-events: none;
+      }
+      .select__single-value {
+        position: absolute;
+        pointer-events: none;
+      }
+      .select__value-container input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+      }
+      .select__menu {
+        border: 1px solid #999;
+      }
+      .select__menu [role="option"] {
+        padding: 0.3rem;
+        cursor: pointer;
+      }
+      .select__menu [role="option"]:hover {
+        background: #eee;
+      }
+      .field-error {
+        color: #b00;
+        font-size: 0.9rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Senior Software Engineer</h1>
+    <p>Acme · Remote - US</p>
+    <!-- Posting text that looks like a confirmation: it must never count as one while the form is here. -->
+    <p class="job-description">
+      We read every application. Thank you for applying, and we have received your application once
+      you see the confirmation page.
+    </p>
+    <h2>Apply for this job</h2>
+    <p><span aria-hidden="true">*</span> indicates a required field</p>
+
+    <form id="application-form" novalidate>
+      <div class="field">
+        <label for="first_name">First Name<span>*</span></label>
+        <input
+          type="text"
+          id="first_name"
+          name="first_name"
+          aria-required="true"
+          autocomplete="given-name"
+        />
+      </div>
+      <div class="field">
+        <label for="last_name">Last Name<span>*</span></label>
+        <input
+          type="text"
+          id="last_name"
+          name="last_name"
+          aria-required="true"
+          autocomplete="family-name"
+        />
+      </div>
+      <div class="field">
+        <label for="email">Email<span>*</span></label>
+        <input type="email" id="email" name="email" aria-required="true" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="country">Country</label>
+        <div class="select__container" data-combobox>
+          <div class="select__control">
+            <div class="select__value-container">
+              <div id="react-select-country-placeholder" class="select__placeholder">Select...</div>
+              <input
+                id="country"
+                name="country"
+                role="combobox"
+                aria-required="true"
+                aria-expanded="false"
+                autocomplete="off"
+                data-options="United States|United Kingdom|Ireland|Germany|Canada"
+              />
+            </div>
+            <button type="button" aria-label="Toggle flyout">▾</button>
+          </div>
+          <div class="select__menu" hidden>
+            <div class="select__menu-list" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="phone">Phone<span>*</span></label>
+        <input type="tel" id="phone" name="phone" aria-required="true" autocomplete="tel" />
+      </div>
+
+      <div class="field">
+        <label for="candidate-location">Location (City)<span>*</span></label>
+        <input
+          type="text"
+          id="candidate-location"
+          name="location"
+          aria-required="true"
+          autocomplete="off"
+          data-autocomplete
+        />
+        <ul class="location-suggestions" role="listbox" hidden></ul>
+        <input type="hidden" name="latitude" /><input type="hidden" name="longitude" />
+        <button type="button" class="locate-me">Locate me</button>
+      </div>
+
+      <div class="field">
+        <label for="resume">Resume/CV<span>*</span></label>
+        <input
+          type="file"
+          id="resume"
+          name="resume"
+          class="visually-hidden"
+          accept=".pdf,.doc,.docx,.txt,.rtf"
+          aria-required="true"
+        />
+        <button type="button" data-testid="resume-text">Enter manually</button>
+      </div>
+      <div class="field">
+        <label for="cover_letter">Cover Letter</label>
+        <input
+          type="file"
+          id="cover_letter"
+          name="cover_letter"
+          class="visually-hidden"
+          accept=".pdf,.doc,.docx,.txt,.rtf"
+        />
+        <button type="button" data-testid="cover-letter-text">Enter manually</button>
+      </div>
+
+      <div class="field">
+        <label for="question_1">Why do you want to work at Acme?<span>*</span></label>
+        <textarea id="question_1" name="question_1" rows="4" aria-required="true"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="question_2">Are you willing to relocate?<span>*</span></label>
+        <div class="select__container" data-combobox>
+          <div class="select__control">
+            <div class="select__value-container">
+              <div id="react-select-question_2-placeholder" class="select__placeholder">
+                Select...
+              </div>
+              <input
+                id="question_2"
+                name="question_2"
+                role="combobox"
+                aria-required="true"
+                aria-expanded="false"
+                autocomplete="off"
+                data-options="Yes|No"
+              />
+            </div>
+            <button type="button" aria-label="Toggle flyout">▾</button>
+          </div>
+          <div class="select__menu" hidden>
+            <div class="select__menu-list" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="question_3">LinkedIn Profile</label>
+        <input type="text" id="question_3" name="question_3" />
+      </div>
+
+      <h3>Voluntary Self-Identification</h3>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <div class="select__container" data-combobox>
+          <div class="select__control">
+            <div class="select__value-container">
+              <div id="react-select-gender-placeholder" class="select__placeholder">Select...</div>
+              <input
+                id="gender"
+                name="gender"
+                role="combobox"
+                aria-expanded="false"
+                autocomplete="off"
+                data-options="Male|Female|Decline To Self Identify"
+              />
+            </div>
+            <button type="button" aria-label="Toggle flyout">▾</button>
+          </div>
+          <div class="select__menu" hidden>
+            <div class="select__menu-list" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="application--turnstile"></div>
+      <div id="submit-error" class="field-error" hidden></div>
+      <button type="submit">Submit application</button>
+    </form>
+
+    <script>
+      // A small stand-in for react-select: typing filters, clicking an option selects it.
+      for (const box of document.querySelectorAll("[data-combobox]")) {
+        const input = box.querySelector("input[role=combobox]");
+        const list = box.querySelector(".select__menu-list");
+        const menu = box.querySelector(".select__menu");
+        const container = box.querySelector(".select__value-container");
+        const placeholder = box.querySelector(".select__placeholder");
+        const all = input.dataset.options.split("|");
+        const render = () => {
+          const typed = input.value.trim().toLowerCase();
+          list.textContent = "";
+          all
+            .filter((o) => typed === "" || o.toLowerCase().includes(typed))
+            .forEach((label, i) => {
+              const option = document.createElement("div");
+              option.id = `react-select-${input.id}-option-${i}`;
+              option.setAttribute("role", "option");
+              option.textContent = label;
+              option.addEventListener("mousedown", (event) => {
+                event.preventDefault();
+                choose(label);
+              });
+              list.appendChild(option);
+            });
+          menu.hidden = false;
+          input.setAttribute("aria-expanded", "true");
+        };
+        const close = () => {
+          menu.hidden = true;
+          input.setAttribute("aria-expanded", "false");
+        };
+        const choose = (label) => {
+          let value = container.querySelector(".select__single-value");
+          if (!value) {
+            value = document.createElement("div");
+            value.className = "select__single-value";
+            container.insertBefore(value, input);
+          }
+          value.textContent = label;
+          placeholder.hidden = true;
+          input.value = "";
+          input.dataset.selected = label;
+          close();
+        };
+        input.addEventListener("focus", render);
+        input.addEventListener("click", render);
+        input.addEventListener("input", render);
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") close();
+        });
+        input.addEventListener("blur", () => setTimeout(close, 50));
+        box
+          .querySelector("button")
+          .addEventListener("click", () => (menu.hidden ? render() : close()));
+      }
+
+      // The location autocomplete: a fixed list of fictional places.
+      const locationInput = document.querySelector("[data-autocomplete]");
+      const suggestions = document.querySelector(".location-suggestions");
+      const places = [
+        "Denver, Colorado, United States",
+        "Dublin, Ireland",
+        "Durham, North Carolina, United States",
+      ];
+      locationInput.addEventListener("input", () => {
+        const typed = locationInput.value.trim().toLowerCase();
+        suggestions.textContent = "";
+        const matches =
+          typed === "" ? [] : places.filter((p) => p.toLowerCase().startsWith(typed.split(",")[0]));
+        for (const place of matches) {
+          const li = document.createElement("li");
+          li.setAttribute("role", "option");
+          li.textContent = place;
+          li.addEventListener("mousedown", (event) => {
+            event.preventDefault();
+            locationInput.value = place;
+            document.querySelector('[name="latitude"]').value = "39.7";
+            document.querySelector('[name="longitude"]').value = "-104.9";
+            suggestions.hidden = true;
+          });
+          suggestions.appendChild(li);
+        }
+        suggestions.hidden = matches.length === 0;
+      });
+
+      // Submit: client-side validation, a POST like the real page's fetch, then the confirmation page.
+      const form = document.getElementById("application-form");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        let valid = true;
+        for (const el of form.querySelectorAll("[aria-required=true]")) {
+          const empty =
+            el.type === "file"
+              ? el.files.length === 0
+              : el.getAttribute("role") === "combobox"
+                ? !el.dataset.selected
+                : el.value.trim() === "";
+          let error = document.getElementById(`${el.id}-error`);
+          if (empty) {
+            valid = false;
+            if (!error) {
+              error = document.createElement("div");
+              error.id = `${el.id}-error`;
+              error.className = "field-error";
+              el.closest(".field").appendChild(error);
+            }
+            error.textContent = "This field is required";
+          } else if (error) {
+            error.remove();
+          }
+        }
+        if (!valid) return;
+        const submitError = document.getElementById("submit-error");
+        try {
+          const response = await fetch(window.location.pathname, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: "{}",
+          });
+          if (!response.ok) throw new Error(String(response.status));
+          window.location.assign(`${window.location.pathname.replace(/\/$/, "")}/confirmation`);
+        } catch (error) {
+          submitError.textContent = "Something went wrong. Please try again.";
+          submitError.hidden = false;
+        }
+      });
+    </script>
+  </body>
+</html>

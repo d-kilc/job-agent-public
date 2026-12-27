@@ -1,0 +1,29 @@
+# Example search preferences. Copy to preferences.yaml and edit.
+version: 1
+roles:
+  titles: [software engineer, backend engineer, platform engineer]
+  excludeTitleKeywords: [intern, principal, director, manager]
+  seniority: [mid, senior]
+locations:
+  remote: preferred # only | preferred | accepted | no
+  remoteRegions: [US]
+  cities: ["Denver, CO", "New York, NY"]
+compensation:
+  minBaseSalary: 150000
+  currency: USD
+workAuthorization:
+  authorizedCountries: [US]
+  requiresSponsorship: false
+scoring:
+  minScoreToTailor: 70
+  # Soft preferences in your own words; scoring weighs them, it never filters on them.
+  guidance:
+    - Prefer product companies to consulting firms.
+    - Prioritize senior and lead roles.
+spend:
+  dailyLlmBudgetUsd: 5 # hard cap per day (UTC); the CLI and pipeline refuse calls beyond it
+autonomy:
+  mode: review_all # review_all | auto_submit
+  autoSubmitMinScore: 85
+  dailySubmissionCap: 10
+  perCompanyCapPer30Days: 2

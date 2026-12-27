@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+cdk.out/
+*.tsbuildinfo
+.vite/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Personal data: the real profile, preferences and answers never enter git.
+# Only the *.example.yaml templates are committed.
+profile/*
+!profile/README.md
+!profile/*.example.yaml
+
+# Local runner state (browser profile, generated documents, screenshots)
+.local/
+
+# Claude Code per-user settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+*.log
+.idea/

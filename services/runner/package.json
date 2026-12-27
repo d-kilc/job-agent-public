@@ -1,0 +1,25 @@
+{
+  "name": "@job-agent/runner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The local submission runner (`ja-runner`): claims approved applications, fills the employer's form in real Chrome, uploads evidence and reports the outcome.",
+  "type": "module",
+  "bin": {
+    "ja-runner": "./src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
+  },
+  "dependencies": {
+    "@job-agent/ats": "workspace:*",
+    "@job-agent/core": "workspace:*",
+    "@job-agent/pipeline": "workspace:*",
+    "citty": "^0.2.2",
+    "playwright-core": "1.66.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@job-agent/store": "workspace:*"
+  }
+}

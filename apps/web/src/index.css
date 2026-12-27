@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (docs/frontend-and-api.md#design). Components use the semantic names below
+ * (bg-surface, text-ink-muted, border-line, bg-accent, tone-*) rather than raw palette colours,
+ * so light and dark mode are one set of variables. The `dark` class on <html> is set before first
+ * paint by /theme-init.js from the saved choice or the system preference.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --canvas: var(--color-slate-50);
+  --surface: var(--color-white);
+  --surface-muted: var(--color-slate-100);
+  --surface-raised: var(--color-white);
+  --line: var(--color-slate-200);
+  --line-strong: var(--color-slate-300);
+  --ink: var(--color-slate-900);
+  --ink-soft: var(--color-slate-700);
+  --ink-muted: var(--color-slate-600);
+  --ink-faint: var(--color-slate-400);
+  --accent: var(--color-indigo-600);
+  --accent-hover: var(--color-indigo-700);
+  --accent-ink: var(--color-indigo-700);
+  --accent-soft: var(--color-indigo-50);
+  --on-accent: var(--color-white);
+  --focus: var(--color-indigo-500);
+
+  --tone-neutral-bg: var(--color-slate-100);
+  --tone-neutral-fg: var(--color-slate-700);
+  --tone-accent-bg: var(--color-indigo-100);
+  --tone-accent-fg: var(--color-indigo-800);
+  --tone-info-bg: var(--color-sky-100);
+  --tone-info-fg: var(--color-sky-800);
+  --tone-success-bg: var(--color-emerald-100);
+  --tone-success-fg: var(--color-emerald-800);
+  --tone-warning-bg: var(--color-amber-100);
+  --tone-warning-fg: var(--color-amber-800);
+  --tone-danger-bg: var(--color-red-100);
+  --tone-danger-fg: var(--color-red-800);
+  --tone-danger-line: var(--color-red-200);
+  --tone-warning-line: var(--color-amber-300);
+
+  /* Dashboard stages: checked for colour-blind separation; each also has its own mark. */
+  --stage-waiting: var(--color-indigo-600);
+  --stage-interviewing: var(--color-amber-600);
+  --stage-offer: var(--color-emerald-600);
+  --stage-ended: var(--color-slate-400);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: oklch(0.17 0.012 265);
+  --surface: oklch(0.21 0.014 265);
+  --surface-muted: oklch(0.25 0.016 265);
+  --surface-raised: oklch(0.24 0.016 265);
+  --line: oklch(0.3 0.016 265);
+  --line-strong: oklch(0.38 0.018 265);
+  --ink: var(--color-slate-100);
+  --ink-soft: var(--color-slate-300);
+  --ink-muted: var(--color-slate-400);
+  --ink-faint: var(--color-slate-500);
+  --accent: var(--color-indigo-500);
+  --accent-hover: var(--color-indigo-400);
+  --accent-ink: var(--color-indigo-300);
+  --accent-soft: color-mix(in oklab, var(--color-indigo-500) 16%, transparent);
+  --on-accent: var(--color-white);
+  --focus: var(--color-indigo-400);
+
+  --tone-neutral-bg: color-mix(in oklab, var(--color-slate-400) 16%, transparent);
+  --tone-neutral-fg: var(--color-slate-300);
+  --tone-accent-bg: color-mix(in oklab, var(--color-indigo-400) 18%, transparent);
+  --tone-accent-fg: var(--color-indigo-200);
+  --tone-info-bg: color-mix(in oklab, var(--color-sky-400) 16%, transparent);
+  --tone-info-fg: var(--color-sky-200);
+  --tone-success-bg: color-mix(in oklab, var(--color-emerald-400) 16%, transparent);
+  --tone-success-fg: var(--color-emerald-200);
+  --tone-warning-bg: color-mix(in oklab, var(--color-amber-400) 16%, transparent);
+  --tone-warning-fg: var(--color-amber-200);
+  --tone-danger-bg: color-mix(in oklab, var(--color-red-400) 16%, transparent);
+  --tone-danger-fg: var(--color-red-200);
+  --tone-danger-line: color-mix(in oklab, var(--color-red-400) 35%, transparent);
+  --tone-warning-line: color-mix(in oklab, var(--color-amber-400) 40%, transparent);
+
+  --stage-waiting: var(--color-indigo-500);
+  --stage-offer: #10b981;
+  --stage-ended: var(--color-slate-500);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+  --color-danger: var(--tone-danger-fg);
+  --color-danger-soft: var(--tone-danger-bg);
+  --color-danger-line: var(--tone-danger-line);
+  --color-warning: var(--tone-warning-fg);
+  --color-warning-soft: var(--tone-warning-bg);
+  --color-warning-line: var(--tone-warning-line);
+  --color-success: var(--tone-success-fg);
+  --color-success-soft: var(--tone-success-bg);
+  --color-stage-waiting: var(--stage-waiting);
+  --color-stage-interviewing: var(--stage-interviewing);
+  --color-stage-offer: var(--stage-offer);
+  --color-stage-ended: var(--stage-ended);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
+  }
+  code {
+    @apply rounded bg-surface-muted px-1 py-0.5 font-mono text-[0.85em] text-ink-soft;
+  }
+  ::selection {
+    @apply bg-accent-soft;
+  }
+}
+
+/* A few shared controls; no component library for one user (docs/frontend-and-api.md#principles). */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3.5 py-1.5 text-sm font-medium text-ink shadow-xs transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 max-sm:min-h-10;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-on-accent hover:bg-accent-hover;
+  }
+  .btn-danger {
+    @apply border-danger-line text-danger hover:bg-danger-soft;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent shadow-none hover:bg-surface-muted;
+  }
+  .field {
+    @apply min-h-9 rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink shadow-xs transition-colors placeholder:text-ink-faint focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-focus/40 disabled:opacity-60 max-sm:min-h-10 max-sm:text-base;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-ink-soft;
+  }
+  .link {
+    @apply font-medium text-accent-ink underline-offset-2 hover:underline;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-xs;
+  }
+  .muted {
+    @apply text-ink-muted;
+  }
+  .badge {
+    @apply inline-flex h-6 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap tabular-nums;
+  }
+  /* Badges: a soft background and a readable foreground per tone, in both themes. */
+  .tone-neutral {
+    background-color: var(--tone-neutral-bg);
+    color: var(--tone-neutral-fg);
+  }
+  .tone-accent {
+    background-color: var(--tone-accent-bg);
+    color: var(--tone-accent-fg);
+  }
+  .tone-info {
+    background-color: var(--tone-info-bg);
+    color: var(--tone-info-fg);
+  }
+  .tone-success {
+    background-color: var(--tone-success-bg);
+    color: var(--tone-success-fg);
+  }
+  .tone-warning {
+    background-color: var(--tone-warning-bg);
+    color: var(--tone-warning-fg);
+  }
+  .tone-danger {
+    background-color: var(--tone-danger-bg);
+    color: var(--tone-danger-fg);
+  }
+  /* Data tables: header and row rules from the tokens; wrap them in .table-wrap to scroll on phones. */
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .data-table :where(thead th) {
+    @apply border-b border-line px-3 py-2 text-xs font-medium tracking-wide text-ink-muted uppercase first:pl-4 last:pr-4 sm:first:pl-3 sm:last:pr-3;
+  }
+  .data-table :where(tbody td) {
+    @apply border-b border-line px-3 py-3 align-top first:pl-4 last:pr-4 sm:first:pl-3 sm:last:pr-3;
+  }
+  .data-table :where(tbody tr) {
+    @apply transition-colors hover:bg-surface-muted/60;
+  }
+  /* Sanitised job descriptions: the ATS HTML carries no classes, so style the elements. */
+  .prose-job {
+    @apply leading-relaxed text-ink-soft;
+  }
+  .prose-job :where(p, ul, ol) {
+    @apply my-2;
+  }
+  .prose-job :where(ul) {
+    @apply list-disc pl-5;
+  }
+  .prose-job :where(ol) {
+    @apply list-decimal pl-5;
+  }
+  .prose-job :where(h1, h2, h3, h4) {
+    @apply mt-4 mb-1 font-semibold text-ink;
+  }
+  .prose-job :where(a) {
+    @apply text-accent-ink underline;
+  }
+}

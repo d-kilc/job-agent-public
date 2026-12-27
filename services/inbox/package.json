@@ -1,0 +1,26 @@
+{
+  "name": "@job-agent/service-inbox",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The inbox Lambda: SES receipt event, raw mail from S3, parsed to text, then packages/pipeline's processInboundEmail.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/logger": "^2.37.0",
+    "@aws-lambda-powertools/metrics": "^2.37.0",
+    "@aws-sdk/client-secrets-manager": "^3.1189.0",
+    "@aws-sdk/client-sns": "^3.1189.0",
+    "@job-agent/ats": "workspace:*",
+    "@job-agent/core": "workspace:*",
+    "@job-agent/llm": "workspace:*",
+    "@job-agent/pipeline": "workspace:*",
+    "@job-agent/store": "workspace:*",
+    "mailparser": "^3.15.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.165"
+  }
+}
