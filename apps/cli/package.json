@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-cloudformation": "^3.1189.0",
-    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/client-cloudformation": "^3.1197.0",
+    "@aws-sdk/client-s3": "^3.1197.0",
     "@job-agent/ats": "workspace:*",
     "@job-agent/core": "workspace:*",
     "@job-agent/documents": "workspace:*",
