@@ -16,7 +16,7 @@
     "@job-agent/core": "workspace:*",
     "@job-agent/pipeline": "workspace:*",
     "citty": "^0.2.2",
-    "playwright-core": "1.66.0",
+    "playwright-core": "1.66.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
